@@ -1,9 +1,4 @@
 "use client"
-import SubmitButton from "@/components/ui/SubmitButton"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
-import { z } from "zod"
-import { Button } from "@/components/ui/button"
 import {
   Form,
   FormControl,
@@ -13,15 +8,22 @@ import {
   FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
+import SubmitButton from "@/components/ui/SubmitButton"
+import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
-import DatePicker from "react-datepicker"
-import "react-datepicker/dist/react-datepicker.css"
-import { motion } from "motion/react"
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
+import "react-day-picker/dist/style.css"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+
+
 import doctorsData from "@/data/doctors.json"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
-import toast from "react-hot-toast"
 import { createAppointment } from "@/lib/actions/appointment.actions"
+import { motion } from "framer-motion"
 import { useRouter } from "next/navigation"
+import toast from "react-hot-toast"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select"
 
 const formSchema = z.object({
     primaryPhysician: z.string().min(1, {
