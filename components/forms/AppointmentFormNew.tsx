@@ -209,7 +209,7 @@ const formSchema = z.object({
                     >
                       <DatePicker
                         selected={field.value ? new Date(field.value) : null}
-                        onChange={(date) => field.onChange(date)}
+                        onChange={(date: any) => field.onChange(date)}
                         showTimeSelect
                         timeFormat="HH:mm"
                         timeIntervals={15}
